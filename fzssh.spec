@@ -1,26 +1,27 @@
 Summary:	SSH/SFTP library based on libfilezilla
 Summary(pl.UTF-8):	Biblioteka SSH/SFTP bazująca na libfilezilla
 Name:		fzssh
-Version:	1.2.0
+Version:	1.5.2
 Release:	1
-License:	AGPLv3+
+License:	AGPL v3+
 Group:		Libraries
 #Source0-dl:	https://fzssh.filezilla-project.org/download.php
 Source0:	%{name}-%{version}.tar.xz
-# Source0-md5:	216310b4d9bc9ee8b272f4a57ef3076a
+# Source0-md5:	5e2197b59050d91c17a2b8f6f442b45a
 URL:		https://fzssh.filezilla-project.org/
 BuildRequires:	gmp-devel >= 6.2
 BuildRequires:	libargon2-devel
-BuildRequires:	libfilezilla-devel >= 0.55.4
-BuildRequires:	meson
+BuildRequires:	libfilezilla-devel >= 0.58.0
+BuildRequires:	libstdc++-devel >= 6:8
+BuildRequires:	meson >= 1.3
 BuildRequires:	nettle-devel >= 3.10
-BuildRequires:	ninja
+BuildRequires:	ninja >= 1.5
 BuildRequires:	pkgconfig
-BuildRequires:	rpmbuild(macros) >= 1.583
-Requires:	gmp >= 6.2
-Requires:	libargon2
-Requires:	libfilezilla >= 0.55.4
-Requires:	nettle >= 3.10
+BuildRequires:	rpmbuild(macros) >= 2.042
+Requires:	gmp%{?_isa} >= 6.2
+Requires:	libargon2%{?_isa}
+Requires:	libfilezilla%{?_isa} >= 0.58.0
+Requires:	nettle%{?_isa} >= 3.10
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 
@@ -49,11 +50,9 @@ operacyjnych, w tym między innymi Linuxa, *BSD, macOS i Windowsa.
 Summary:	Header files for fzssh library
 Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki fzssh
 Group:		Development/Libraries
-Requires:	%{name} = %{version}-%{release}
-Requires:	gmp-devel >= 6.2
-Requires:	libargon2-devel
-Requires:	libfilezilla-devel >= 0.55.3
-Requires:	nettle-devel >= 3.10
+Requires:	%{name}%{?_isa} = %{version}-%{release}
+Requires:	libfilezilla-devel%{?_isa} >= 0.55.3
+Requires:	libstdc++-devel%{?_isa} >= 6:8
 
 %description devel
 Header files for libfilezilla library.
@@ -66,10 +65,12 @@ Pliki nagłówkowe biblioteki libfilezilla.
 
 %build
 %meson
+
 %meson_build
 
 %install
 rm -rf $RPM_BUILD_ROOT
+
 %meson_install
 
 %clean
